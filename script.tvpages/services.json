@@ -1,0 +1,288 @@
+{
+  "youtube": {
+    "name": "YouTube",
+    "addon": "plugin.video.youtube",
+    "accent": "FFFF0033",
+    "shape": "landscape",
+    "provider": "youtube_tv",
+    "search": "yt:search:{q}",
+    "menu": false,
+    "sections": [
+      {
+        "title": "Search",
+        "icon": "search",
+        "path": "search"
+      },
+      {
+        "title": "Home",
+        "icon": "home",
+        "path": "home"
+      },
+      {
+        "title": "Subscriptions",
+        "icon": "subscriptions",
+        "path": "yt:browse:FEsubscriptions"
+      },
+      {
+        "title": "Channels",
+        "icon": "channels",
+        "path": "yt:browse:FEchannels"
+      },
+      {
+        "title": "History",
+        "icon": "history",
+        "path": "yt:browse:FEhistory"
+      },
+      {
+        "title": "Watch later",
+        "icon": "later",
+        "path": "yt:browse:VLWL"
+      },
+      {
+        "title": "Liked videos",
+        "icon": "liked",
+        "path": "yt:browse:VLLL"
+      },
+      {
+        "title": "Playlists",
+        "icon": "playlists",
+        "path": "yt:browse:FEplaylist_aggregation"
+      }
+    ]
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "addon": "plugin.video.jellyfin",
+    "accent": "FF00A4DC",
+    "shape": "poster",
+    "rows": [
+      {
+        "title": "Recently added movies",
+        "path": "videodb://recentlyaddedmovies/"
+      },
+      {
+        "title": "New episodes",
+        "path": "videodb://recentlyaddedepisodes/",
+        "shape": "landscape"
+      },
+      {
+        "title": "TV shows",
+        "path": "videodb://tvshows/titles/"
+      },
+      {
+        "title": "All movies",
+        "path": "videodb://movies/titles/"
+      }
+    ]
+  },
+  "netflix": {
+    "name": "Netflix",
+    "addon": "plugin.video.netflix",
+    "accent": "FFE50914",
+    "shape": "poster",
+    "search": "plugin://plugin.video.netflix/directory/search/search/?query={q}",
+    "menu": false,
+    "sections": [
+      {
+        "title": "Search",
+        "icon": "search",
+        "path": "search"
+      },
+      {
+        "title": "Home",
+        "icon": "home",
+        "path": "home"
+      },
+      {
+        "title": "My List",
+        "icon": "mylist",
+        "path": "plugin://plugin.video.netflix/directory/video_list_sorted/myList/"
+      },
+      {
+        "title": "Continue watching",
+        "icon": "history",
+        "path": "plugin://plugin.video.netflix/directory/video_list/continueWatching/"
+      },
+      {
+        "title": "New releases",
+        "icon": "new",
+        "path": "plugin://plugin.video.netflix/directory/video_list_sorted/newRelease/"
+      },
+      {
+        "title": "TV shows",
+        "icon": "tv",
+        "path": "plugin://plugin.video.netflix/directory/genres/tvshows/83/",
+        "rows": true
+      },
+      {
+        "title": "Movies",
+        "icon": "movies",
+        "path": "plugin://plugin.video.netflix/directory/genres/movies/34399/",
+        "rows": true
+      }
+    ],
+    "rows": [
+      {
+        "title": "Continue watching",
+        "path": "plugin://plugin.video.netflix/directory/video_list/continueWatching/",
+        "shape": "landscape",
+        "live": true
+      },
+      {
+        "title": "Trending now",
+        "path": "plugin://plugin.video.netflix/directory/video_list/currentTitles/"
+      },
+      {
+        "title": "My List",
+        "path": "plugin://plugin.video.netflix/directory/video_list_sorted/myList/"
+      },
+      {
+        "folder": "plugin://plugin.video.netflix/directory/home_rows/homeRows/"
+      }
+    ],
+    "setup": "netflix_tv"
+  },
+  "appletv": {
+    "name": "Apple TV",
+    "addon": "plugin.video.appletv",
+    "accent": "FFFFFFFF",
+    "shape": "poster",
+    "menu": false,
+    "search": "plugin://plugin.video.appletv/?action=search",
+    "rows_folders": "action=(room|channel|team|grandprix)&",
+    "sections": [
+      {
+        "title": "Search",
+        "icon": "search",
+        "path": "search"
+      },
+      {
+        "title": "Home",
+        "icon": "home",
+        "path": "home"
+      },
+      {
+        "title": "Browse",
+        "icon": "browse",
+        "path": "plugin://plugin.video.appletv/?action=shelf&shelf_id=uts.col.tv-plus-browse-by-category&title=Browse&cache_key=tvs.sbd.4000&brand=tvs.sbd.4000"
+      },
+      {
+        "title": "Movies",
+        "icon": "movies",
+        "path": "plugin://plugin.video.appletv/?action=shelf&shelf_id=uts.col.tv-plus-great-movies&title=Movies&cache_key=tvs.sbd.4000&brand=tvs.sbd.4000"
+      },
+      {
+        "title": "Formula 1",
+        "icon": "flag",
+        "path": "plugin://plugin.video.appletv/?action=channel&channel_id=tvs.sbd.241000",
+        "rows": true
+      },
+      {
+        "title": "MLS",
+        "icon": "ball",
+        "path": "plugin://plugin.video.appletv/?action=channel&channel_id=tvs.sbd.7000",
+        "rows": true
+      },
+      {
+        "title": "Account",
+        "icon": "person",
+        "path": "account",
+        "run": "ActivateWindow(10025,plugin://plugin.video.appletv/,return)"
+      }
+    ],
+    "rows": [
+      {
+        "folder": "plugin://plugin.video.appletv/?action=originals"
+      }
+    ],
+    "own_positions": true
+  },
+  "disney": {
+    "name": "Disney+",
+    "addon": "slyguy.disney.plus",
+    "accent": "FF1FA8FF",
+    "shape": "poster",
+    "menu": false,
+    "search": "plugin://slyguy.disney.plus/?_=search&query={q}",
+    "empty": "Disney+ sent no titles. Check that the signed-in account has an active subscription.",
+    "rows_folders": "_=page&",
+    "sections": [
+      {
+        "title": "Search",
+        "icon": "search",
+        "path": "search"
+      },
+      {
+        "title": "Home",
+        "icon": "home",
+        "path": "home"
+      },
+      {
+        "title": "Hulu",
+        "icon": "hulu",
+        "path": "plugin://slyguy.disney.plus/?_=page&page_id=page-ff723d29-20d5-4303-9cce-4a9aac8e269e",
+        "rows": true
+      },
+      {
+        "title": "Watchlist",
+        "icon": "mylist",
+        "path": "plugin://slyguy.disney.plus/?_=watchlist"
+      },
+      {
+        "title": "Movies",
+        "icon": "movies",
+        "path": "plugin://slyguy.disney.plus/?_=movies",
+        "rows": true
+      },
+      {
+        "title": "Series",
+        "icon": "tv",
+        "path": "plugin://slyguy.disney.plus/?_=series",
+        "rows": true
+      },
+      {
+        "title": "Brands",
+        "icon": "browse",
+        "path": "plugin://slyguy.disney.plus/?_=brands"
+      },
+      {
+        "title": "Account",
+        "icon": "person",
+        "path": "account",
+        "run": "ActivateWindow(10025,plugin://slyguy.disney.plus/,return)"
+      }
+    ],
+    "rows": [
+      {
+        "title": "Continue watching",
+        "path": "plugin://slyguy.disney.plus/?_=continue_watching",
+        "shape": "landscape",
+        "live": true
+      },
+      {
+        "folder": "plugin://slyguy.disney.plus/?_=home"
+      }
+    ],
+    "first": [
+      "Recommended For You",
+      "Hulu Highlights",
+      "Newly Added"
+    ],
+    "skip": "Sports Live Now|ESPN|ABC News|Games Creator|Upgrade to Watch|Studios and Networks|^Collections$|^Playlists$|^Watchlist|My Watchlist|^Leagues$|^Pick Up Where",
+    "own_positions": true,
+    "smaller_art": {
+      "card": [
+        [
+          "%2fscale%3fwidth%3d800%26aspectRatio%3d1.78",
+          "%2fscale%3fwidth%3d400%26aspectRatio%3d1.78%26format%3djpeg"
+        ]
+      ],
+      "backdrop": [
+        [
+          "%2fscale%3fwidth%3d1440",
+          "%2fscale%3fwidth%3d1280"
+        ]
+      ]
+    }
+  }
+}

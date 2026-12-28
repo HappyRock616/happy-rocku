@@ -1,0 +1,6 @@
+__pycache__/
+dist/
+# invented titles and screenshots used for the README images
+demo/
+# made on the box for each skin
+page_*.xml

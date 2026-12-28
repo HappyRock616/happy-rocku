@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.tvpages" name="TV Pages" version="0.6.0" provider-name="HappyRock">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+        <import addon="plugin.video.youtube" version="7.4.0" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">App-style pages with poster rows for any video add-on</summary>
+        <description lang="en_GB">Opens a video add-on as a page with large artwork, side-scrolling poster rows, a side menu and search, in any skin. Pages for YouTube, Netflix, Disney+, Apple TV and Jellyfin are included; each needs its own add-on, installed and signed in. Unofficial: not made or approved by these services.</description>
+        <platform>all</platform>
+        <license>GPL-2.0-only</license>
+        <assets>
+            <icon>resources/icon.png</icon>
+        </assets>
+    </extension>
+</addon>
