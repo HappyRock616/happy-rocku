@@ -1,7 +1,7 @@
-"""Generates page.xml, the icons and the textures for script.tvpages. Needs Pillow.
+"""Generates page.xml, the icons and the textures for script.happyrocku. Needs Pillow.
 
 python build.py        build
-python build.py zip    build, then make dist/script.tvpages-<version>.zip for Kodi
+python build.py zip    build, then make dist/script.happyrocku-<version>.zip for Kodi
 """
 import ast
 import os
@@ -10,10 +10,11 @@ import sys
 import xml.dom.minidom
 import zipfile
 
+import logo
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ADDON = os.path.join(HERE, "script.tvpages")
+ADDON = os.path.join(HERE, "script.happyrocku")
 OUT = os.path.join(ADDON, "resources", "skins", "Default")
 SLOTS, PITCH, TOP, GAP = 8, 372, 598, 24
 BG = "FF0F0F0F"
@@ -170,23 +171,8 @@ def icons():
 
 
 def app_icon():
-    """The add-on's own icon: a page with artwork on top and a row of cards"""
-    s, k = 512, 2
-    ramp_ = Image.new("RGB", (1, 256))
-    ramp_.putdata([(int(38 - 22 * y / 255), int(44 - 26 * y / 255), int(78 - 44 * y / 255)) for y in range(256)])
-    im = ramp_.resize((s * k, s * k)).convert("RGBA")
-    d = ImageDraw.Draw(im)
-
-    def card_(x, y, w, h, colour, r=16):
-        d.rounded_rectangle((x * k, y * k, (x + w) * k, (y + h) * k), r * k, fill=colour)
-
-    card_(48, 60, 416, 168, "#2dd4bf", 22)
-    d.polygon([(224 * k, 100 * k), (224 * k, 188 * k), (300 * k, 144 * k)], fill="#0f172a")
-    card_(40, 262, 156, 206, "#ffffff", 24)
-    for x, colour in ((48, "#ff8a4c"), (212, "#f43f6e"), (338, "#8b7bff")):
-        card_(x, 270, 140 if x == 48 else 110, 190, colour)
-    card_(464, 270, 60, 190, "#38bdf8")
-    im.resize((s, s), Image.LANCZOS).convert("RGB").save(os.path.join(ADDON, "resources", "icon.png"))
+    """The add-on's own icon, see logo.py"""
+    logo.small(logo.cartoon()).save(os.path.join(ADDON, "resources", "icon.png"))
 
 
 # --- layout -------------------------------------------------------------
@@ -334,14 +320,14 @@ def package():
     with open(os.path.join(ADDON, "addon.xml"), encoding="utf-8") as f:
         version = re.search(r'<addon [^>]*version="([^"]+)"', f.read()).group(1)
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
-    path = os.path.join(HERE, "dist", "script.tvpages-%s.zip" % version)
+    path = os.path.join(HERE, "dist", "script.happyrocku-%s.zip" % version)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for folder, _, names in sorted(os.walk(ADDON)):
             for name in sorted(names):
                 if "__pycache__" not in folder and not name.startswith("page_"):  # page_*: made on the box, per skin
                     full = os.path.join(folder, name)
                     z.write(full, os.path.relpath(full, HERE).replace(os.sep, "/"))
-        z.write(os.path.join(HERE, "LICENSE"), "script.tvpages/LICENSE")
+        z.write(os.path.join(HERE, "LICENSE"), "script.happyrocku/LICENSE")
     print("made", os.path.relpath(path, HERE))
 
 

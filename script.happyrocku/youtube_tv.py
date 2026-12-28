@@ -202,11 +202,11 @@ def pages(path, most=8):
 def check():
     """Logs what every row returns; draws nothing."""
     for title, found in rows(8):
-        xbmc.log("[tvpages] row '%s': %d videos; first: %s" % (
+        xbmc.log("[happyrocku] row '%s': %d videos; first: %s" % (
             title, len(found), {k: found[0][k] for k in ("title", "meta", "length", "percent")} if found else None), xbmc.LOGINFO)
     for path in ("search:coffee+grinder", "browse:FEsubscriptions", "browse:FEchannels", "browse:FEhistory",
                  "browse:VLWL", "browse:VLLL", "browse:FEplaylist_aggregation"):
         found = list(pages("yt:" + path))
-        xbmc.log("[tvpages] %s: %s cards per page, %d folders" % (
+        xbmc.log("[happyrocku] %s: %s cards per page, %d folders" % (
             path, [len(p) for p in found], sum(f["filetype"] == "directory" for p in found for f in p)), xbmc.LOGINFO)
-    xbmc.log("[tvpages] check finished", xbmc.LOGINFO)
+    xbmc.log("[happyrocku] check finished", xbmc.LOGINFO)

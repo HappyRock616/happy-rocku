@@ -22,5 +22,5 @@ def setup():
     if not chosen:  # no start-up profile set: the one used last stays
         return
     if len(chosen) > 1 or not listing(chosen[0]):
-        xbmc.log("[tvpages] the Netflix start-up profile could not be opened", xbmc.LOGERROR)
+        xbmc.log("[happyrocku] the Netflix start-up profile could not be opened", xbmc.LOGERROR)
         xbmcgui.Dialog().notification("Netflix", "Could not switch to the start-up profile", xbmcgui.NOTIFICATION_WARNING)

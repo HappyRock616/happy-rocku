@@ -1,4 +1,4 @@
-"""App-style page: artwork on top, side-scrolling rows below. Usage: RunScript(script.tvpages,<service>)"""
+"""App-style page: artwork on top, side-scrolling rows below. Usage: RunScript(script.happyrocku,<service>)"""
 import hashlib
 import importlib
 import json
@@ -28,7 +28,7 @@ def rpc(method, **params):
     reply = json.loads(xbmc.executeJSONRPC(json.dumps(
         {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
     if "error" in reply:
-        xbmc.log("[tvpages] %s failed: %s" % (method, reply["error"].get("message")), xbmc.LOGWARNING)
+        xbmc.log("[happyrocku] %s failed: %s" % (method, reply["error"].get("message")), xbmc.LOGWARNING)
     return reply.get("result") or {}
 
 
@@ -258,7 +258,7 @@ class Page(xbmcgui.WindowXML):
             if self.svc.get("setup"):
                 importlib.import_module(self.svc["setup"]).setup()
         except Exception as err:
-            xbmc.log("[tvpages] %s setup failed: %r" % (self.svc["name"], err), xbmc.LOGERROR)
+            xbmc.log("[happyrocku] %s setup failed: %r" % (self.svc["name"], err), xbmc.LOGERROR)
         self.ready.set()
 
     def subfolders(self, path):
@@ -333,7 +333,7 @@ class Page(xbmcgui.WindowXML):
                     if len(fresh) == SLOTS:
                         break
         except Exception as err:  # a changed add-on must not leave a blank page
-            xbmc.log("[tvpages] %s rows failed: %r" % (page["key"], err), xbmc.LOGERROR)
+            xbmc.log("[happyrocku] %s rows failed: %r" % (page["key"], err), xbmc.LOGERROR)
         if fresh and not self.trouble:
             cache_write(page["key"], fresh)
             if cached:
@@ -356,7 +356,7 @@ class Page(xbmcgui.WindowXML):
     def close_error_box(self):
         """An add-on that fails puts up a box, and everything waits behind it. Say it on the page instead."""
         if QUEUE.lock.locked() and xbmc.getCondVisibility("Window.IsActive(okdialog)"):
-            xbmc.log("[tvpages] %s showed an error, closed: %s" % (
+            xbmc.log("[happyrocku] %s showed an error, closed: %s" % (
                 self.svc["name"], xbmc.getInfoLabel("Control.GetLabel(9)")[:200]), xbmc.LOGWARNING)
             self.trouble = True
             xbmc.executebuiltin("Dialog.Close(okdialog,true)", True)
@@ -436,7 +436,7 @@ class Page(xbmcgui.WindowXML):
             lost = lost + 1 if self.focus_lost() else 0
             if lost >= 3:
                 lost = 0
-                xbmc.log("[tvpages] focus was lost, restoring", xbmc.LOGINFO)
+                xbmc.log("[happyrocku] focus was lost, restoring", xbmc.LOGINFO)
                 self.setFocusId(self.last[0])
             try:
                 cid = self.getFocusId()
@@ -571,7 +571,7 @@ class Page(xbmcgui.WindowXML):
                 elif files:
                     self.add_page(grid, files)
         except Exception as err:
-            xbmc.log("[tvpages] %s failed: %r" % (grid["path"], err), xbmc.LOGERROR)
+            xbmc.log("[happyrocku] %s failed: %r" % (grid["path"], err), xbmc.LOGERROR)
         if rest and not self.closing:
             self.add_page(grid, rest)
         grid["done"] = True
@@ -712,7 +712,7 @@ def page_name():
         return fonts.page_file(os.path.join(ROOT, "resources", "skins", "Default", "1080i"),
                                xbmcvfs.translatePath("special://skin/"), xbmc.getSkinDir(), fontset)
     except Exception as err:  # the page still works then, with Kodi's standard font
-        xbmc.log("[tvpages] fonts of this skin not read: %r" % err, xbmc.LOGWARNING)
+        xbmc.log("[happyrocku] fonts of this skin not read: %r" % err, xbmc.LOGWARNING)
         return "page.xml"
 
 
@@ -724,13 +724,13 @@ def main():
         importlib.import_module(services["youtube"]["provider"]).check()
         return
     if name not in services:
-        xbmcgui.Dialog().notification("TV Pages", "No page called " + name)
+        xbmcgui.Dialog().notification("Happy RockU", "No page called " + name)
         return
     page = Page(page_name(), ROOT, "Default", "1080i", svc=services[name],
                 direct=sys.argv[2] if len(sys.argv) > 2 else None)
     page.doModal()
     page.closing = True
-    xbmc.log("[tvpages] page closed", xbmc.LOGINFO)
+    xbmc.log("[happyrocku] page closed", xbmc.LOGINFO)
 
 
 if __name__ == "__main__":

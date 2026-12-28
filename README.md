@@ -1,8 +1,8 @@
-# TV Pages for Kodi
+# Happy RockU: TV pages for Kodi
 
-![TV Pages on a TV: large artwork on top, rows of films and series below](docs/hero.jpg)
+![Happy RockU on a TV: large artwork on top, rows of films and series below](docs/hero.jpg)
 
-Most Kodi video add-ons open as a list of text. TV Pages puts a proper TV screen in front of them: large artwork, rows that scroll sideways, a side menu and search. The add-on you already use still does the signing in, the listings and the playback.
+Most Kodi video add-ons open as a list of text. Happy RockU puts a proper TV screen in front of them: large artwork, rows that scroll sideways, a side menu and search. The add-on you already use still does the signing in, the listings and the playback.
 
 Pages are included for **YouTube, Netflix, Disney+ (with Hulu), Apple TV and Jellyfin**. Any other video add-on can be added by describing it in one JSON file.
 
@@ -45,7 +45,7 @@ You need Kodi 22, and the add-on for each service you want, installed and signed
    python build.py zip
    ```
 
-2. Copy `dist/script.tvpages-0.6.0.zip` to the Kodi device.
+2. Copy `dist/script.happyrocku-0.7.0.zip` to the Kodi device.
 3. In Kodi: **Settings > Add-ons > Install from zip file**.
 
 ## Open a page
@@ -53,14 +53,14 @@ You need Kodi 22, and the add-on for each service you want, installed and signed
 Give a home menu item, favourite or remote button this action:
 
 ```
-RunScript(script.tvpages,youtube)
+RunScript(script.happyrocku,youtube)
 ```
 
 Use `netflix`, `disney`, `appletv` or `jellyfin` for the others. How to add a menu item differs per skin; look for "customize home menu" or "add shortcut" in its settings.
 
 ## Add another service
 
-Each page is an entry in [`script.tvpages/services.json`](script.tvpages/services.json). A small one:
+Each page is an entry in [`script.happyrocku/services.json`](script.happyrocku/services.json). A small one:
 
 ```json
 "example": {
@@ -102,7 +102,7 @@ Icon names are the `icon_*.png` files in the `media` folder. Icons and the layou
 - **Netflix.** When this was written (December 2026), signing in needed the changes from [pull request 1803](https://github.com/CastagnaIT/plugin.video.netflix/pull/1803) to the Netflix add-on. On the test device, stopping a 1080p Netflix video could freeze Kodi; limiting the add-on to 720p avoided that.
 - **Apple TV.** Browsing works. Playback has not been tested.
 - **YouTube.** This page reads YouTube's TV pages through the YouTube add-on's own code, so a change in either can break it.
-- **Something missing?** Open the service's own add-on first. If it is empty there too, the problem is not in TV Pages. Lines marked `[tvpages]` in Kodi's log help with the rest.
+- **Something missing?** Open the service's own add-on first. If it is empty there too, the problem is not in Happy RockU. Lines marked `[happyrocku]` in Kodi's log help with the rest.
 
 ## Credits and licence
 
