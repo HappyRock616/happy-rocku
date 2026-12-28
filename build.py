@@ -326,7 +326,7 @@ def page():
     x += label(80, 560, 1760, 60, "Medium", "FFBDBDBD", "$INFO[Window.Property(status)]", "<align>center</align>")
     x += "\n</controls>\n</window>\n"
     xml.dom.minidom.parseString(x.encode())
-    with open(os.path.join(OUT, "1080i", "page.xml"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "1080i", "page.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write(x)
 
 
