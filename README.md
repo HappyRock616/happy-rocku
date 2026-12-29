@@ -1,8 +1,10 @@
-# Happy RockU: TV pages for Kodi
+# Happy RockU
+
+**A modern, side-scrolling poster menu for Kodi.**
 
 ![Happy RockU on a TV: large artwork on top, rows of films and series below](docs/hero.jpg)
 
-Most Kodi video add-ons open as a list of text. Happy RockU puts a proper TV screen in front of them: large artwork, rows that scroll sideways, a side menu and search. The add-on you already use still does the signing in, the listings and the playback.
+Most Kodi video add-ons open as a list of text. Happy RockU opens them as a modern, side-scrolling poster menu instead, with large artwork, a side menu and search. The add-on you already use still does the signing in, the listings and the playback.
 
 Pages are included for **YouTube, Netflix, Disney+ (with Hulu), Apple TV and Jellyfin**. Any other video add-on can be added by describing it in one JSON file.
 

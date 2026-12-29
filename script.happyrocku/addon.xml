@@ -8,7 +8,7 @@
         <provides>executable</provides>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">App-style pages with poster rows for any video add-on</summary>
+        <summary lang="en_GB">A modern, side-scrolling poster menu for Kodi video add-ons</summary>
         <description lang="en_GB">Opens a video add-on as a page with large artwork, side-scrolling poster rows, a side menu and search, in any skin. Pages for YouTube, Netflix, Disney+, Apple TV and Jellyfin are included; each needs its own add-on, installed and signed in. Unofficial: not made or approved by these services.</description>
         <platform>all</platform>
         <license>GPL-2.0-only</license>
