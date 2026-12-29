@@ -37,18 +37,18 @@ You need Kodi 22, and the add-on for each service you want, installed and signed
 | `youtube` | [plugin.video.youtube](https://github.com/anxdpanic/plugin.video.youtube) 7.4 or newer |
 | `netflix` | [plugin.video.netflix](https://github.com/CastagnaIT/plugin.video.netflix) |
 | `disney` | `slyguy.disney.plus` from the [SlyGuy repository](https://www.matthuisman.nz/) |
-| `appletv` | `plugin.video.appletv` |
+| `appletv` | `plugin.video.appletv` from [Breezyslasher's add-ons](https://github.com/Breezyslasher/Kodi-Addons) |
 | `jellyfin` | [plugin.video.jellyfin](https://github.com/jellyfin/jellyfin-kodi) |
 
-1. Make the installable file (Python 3 with Pillow):
+1. Download `script.happyrocku-0.7.0.zip` from [Releases](https://github.com/HappyRock616/happy-rocku/releases) and copy it to the Kodi device.
+2. In Kodi: **Settings > Add-ons > Install from zip file**. Kodi asks you to allow unknown sources first.
 
-   ```
-   pip install pillow
-   python build.py zip
-   ```
+To make the file yourself (Python 3 with Pillow):
 
-2. Copy `dist/script.happyrocku-0.7.0.zip` to the Kodi device.
-3. In Kodi: **Settings > Add-ons > Install from zip file**.
+```
+pip install pillow
+python build.py zip
+```
 
 ## Open a page
 
